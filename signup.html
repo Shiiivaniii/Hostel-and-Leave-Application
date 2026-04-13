@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Medical Leave Application Login/Signup</title>
+
+    <style>
+ 
+
+body {
+  background: linear-gradient(to right, #e0f7fa, #ffffff);
+  min-height: 100vh; /* ensures full viewport height */
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  background-repeat: no-repeat; /* prevents tiling */
+  
+}
+        
+
+        form {
+            
+            max-width: 500px;
+            margin: auto;
+            background: #f9f9f9;
+            padding: 25px;
+            border-radius: 12px;
+            border: 2px solid #589288;
+            border-style: outset;
+            border-width: 10px;
+            box-sizing: border-box;
+            margin-top: 150px;
+            
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input {
+
+            width: 70%;
+            padding: 8px;
+            margin-top: 6px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            border: 1px solid #888;
+            background-color:rgb(212, 216, 217);
+        }
+
+        #b1 {
+            width: 200px;
+           background-color:  #004d40;
+            color: white;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            border-style: outset;
+            
+        }
+    </style>
+</head>
+
+<body>
+
+<form action="y.php" method="post" autocomplete="off">
+   
+    <h1 style="text-align: center; color: #0c3e49;">Welcome</h1>
+    <label for="username">Username:</label>
+    <input type="text" id="username" name="username" placeholder="Enter your Username" required>
+    <br>
+
+    <label for="password">Password :</label>
+    <input type="password" id="password" name="password" placeholder="Enter your password" minlength="8" required>
+       <label for="confirmpassword">Confirm Password :</label>
+    <input type="password" id="confirmpassword" name="confirmpassword" placeholder="Confirm your password" minlength="8" required onpaste="return false">
+
+<!-- Math CAPTCHA -->
+
+    <div style="display:flex; justify-content:center; margin:20px;">
+<button type="submit" id="b1">Sign Up</button>
+</div>
+
+
+    <a href="login.html" target="_blank" style="padding-right: 240px;color: #0c3e49; font-weight: 500;">Login</a>
+       <a href="medical_leave.html" target="_blank" style="color: #0c3e49; font-weight: 500;"> Forgot Password </a>
+  
+</form>
+<script>
+document.querySelector("form").addEventListener("submit", function(e) {
+    
+    e.preventDefault();
+
+    let username = document.getElementById("username").value.trim();
+    let password = document.getElementById("password").value;
+    let confirmPassword = document.getElementById("confirmpassword").value;
+
+    if (password !== confirmPassword) {
+        alert("❌ Passwords do not match");
+        return;
+    }
+
+    // Store data in localStorage
+    localStorage.setItem("username", username);
+    localStorage.setItem("password", password);
+
+    alert("✅ Signup successful!");
+
+    // Redirect to login page
+    window.location.href = "login.html";
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Medical Leave Application</title>
+
+    <style>
+        body {
+            background: linear-gradient(to right, #e0f7fa, #ffffff);
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+        }
+
+        h2 {
+            text-align: center;
+            color: #004d40;
+            margin-top: 30px;
+        }
+
+    form {
+    max-width: 500px;
+    margin: auto;
+    padding: 25px;
+    border-radius: 12px;
+    border: 2px solid #004d40;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Background layer with blur */
+form::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("NIT_Kurukshetra_cutoff_AR6OZqE.avif") center/cover no-repeat;
+    
+    filter: blur(2px); /* 🔥 increase this for more blur */
+    transform: scale(1.1); /* prevents edges from cutting after blur */
+    
+    z-index: 0;
+}
+
+/* Light overlay for readability */
+form::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.75); /* 🔥 increase for more clarity */
+    z-index: 1;
+}
+
+/* Keep content above */
+form * {
+    position: relative;
+    z-index: 2;
+}
+        label {
+            font-weight: bold;
+        }
+
+        input {
+            width: 90%;
+            padding: 8px;
+            margin-top: 6px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            border: 1px solid #888;
+        }
+
+        button {
+            background-color: #041d19;
+            color: white;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Medical Leave Application</h2>
+
+<form action="submit.php" method="post" autocomplete="off">
+    <fieldset>
+<legend>Personal Information</legend>
+    <label for="name">Name:</label>
+    <input type="text" id="name" name="name" placeholder="Enter your name" required >
+
+    <label for="roll">Roll Number:</label>
+    <input type="text" id="roll" name="roll" placeholder="Enter roll number" required>
+
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="e-mail" placeholder="Enter E-mail id" >
+    <label for="contact">Enter your Contact:</label>
+    <input type="tel" id="contact" name="contact" placeholder="Enter your contact" pattern="[0-9]{5}-[0-9]{3}-[0-9]{2}" required>
+
+
+</fieldset>
+<fieldset>
+    <legend>Course Details</legend>
+    <label for="branch">Branch:</label>
+    <input type="text" id="branch" name="branch" placeholder="Enter branch" required>
+
+    <label for="course">Course:</label>
+    <input type="text" id="course" name="course" placeholder="Enter course">
+</fieldset>
+<fieldset>
+    <legend>Leave Details</legend>
+    <label for="leaveDate">Date of Leave:</label>
+    <input type="date" id="leaveDate" name="leaveDate" min="2026-02-05" required>
+    <label for="comingDate">Date of Coming to Hostel:</label>
+    <input type="date" id="comingDate" name="comingDate" min="2026-02-05" max="2026-06-01" required>
+
+    <label for="reason">Reason:</label>
+    <select name="Reasons" id="reason" size="3" multiple>
+        <option value="medical">Medical Leave</option>
+         <option value="personal">Personal</option>
+          <option value="family">Family</option>
+           <option value="other">other</option>
+    </select>
+
+
+</fieldset>
+    <button type="submit">Submit Application</button>
+</form>
+
+</body>
+<script>
+document.querySelector("form").addEventListener("submit", function(e) {
+    
+    e.preventDefault(); // stop default submission
+
+    // Show success message
+    alert("✅ Form submitted successfully!");
+
+    // 🔥 Redirect to cauvery page
+    window.location.href = "index.html";
+});
+</script>
+</html>

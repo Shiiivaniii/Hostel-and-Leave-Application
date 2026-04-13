@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Medical Leave Application Login</title>
+
+<style>
+
+body {
+  background: linear-gradient(to right, #e0f7fa, #ffffff);
+  min-height: 100vh;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  background-repeat: no-repeat;
+}
+
+form {
+    max-width: 500px;
+    margin: auto;
+    background: #f9f9f9;
+    padding: 25px;
+    border-radius: 12px;
+    border: 2px solid #589288;
+    border-style: outset;
+    border-width: 10px;
+    box-sizing: border-box;
+    margin-top: 150px;
+}
+
+label {
+    font-weight: bold;
+}
+
+input {
+    width: 70%;
+    padding: 8px;
+    margin-top: 6px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    border: 1px solid #888;
+    background-color: rgb(212, 216, 217);
+}
+
+#b1 {
+    width: 200px;
+    background-color:  #004d40;
+    color: white;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    border-style: outset;
+}
+
+#captchaQuestion{
+    background: #004d40;
+    color:white;
+    padding:8px 15px;
+    border-radius:6px;
+    font-weight:bold;
+    display:inline-block;
+}
+
+</style>
+</head>
+
+<body>
+
+<form onsubmit="return validateLogin()" autocomplete="off">
+
+<h1 style="text-align:center;color:#0c3e49;">Login</h1>
+
+<label>Username:</label>
+<br>
+<input type="text" id="username" placeholder="Enter Username" required>
+
+<br>
+
+<label>Password:</label>
+<br>
+<input type="password" id="password" placeholder="Enter Password" required>
+
+<br>
+
+<label>Solve this:</label>
+<br><br>
+
+<div id="captchaQuestion"></div>
+
+<br><br>
+
+<input type="number" id="captchaInput" placeholder="Enter answer" required>
+
+<div style="display:flex;justify-content:center;margin:20px;">
+<button type="submit" id="b1">Login</button>
+</div>
+
+<a href="signup.html" style="padding-right:240px;color:#0c3e49;font-weight:500;">Sign Up</a>
+
+<a href="medical_leave.html" style="color:#0c3e49;font-weight:500;">Forgot Password</a>
+
+</form>
+
+<script>
+
+let num1, num2, correctAnswer;
+
+function generateCaptcha() {
+
+    num1 = Math.floor(Math.random()*10)+1;
+    num2 = Math.floor(Math.random()*10)+1;
+
+    correctAnswer = num1 + num2;
+
+    document.getElementById("captchaQuestion").innerText =
+    num1 + " + " + num2 + " = ?";
+}
+
+function validateLogin() {
+
+    let captchaInput = document.getElementById("captchaInput").value;
+
+    if(parseInt(captchaInput) !== correctAnswer)
+    {
+        alert("Wrong CAPTCHA! Try again.");
+        generateCaptcha();
+        return false;
+    }
+
+    let username = document.getElementById("username").value;
+    let password = document.getElementById("password").value;
+
+    let storedUser = localStorage.getItem("username");
+    let storedPass = localStorage.getItem("password");
+
+   if(username === storedUser && password === storedPass)
+{
+    alert("✅ Login Successful");
+
+    // 🔥 Redirect to medical leave page
+    window.location.href = "medical_leave.html";
+
+    return false; // prevent default form submission
+}
+    else
+    {
+        alert("Invalid Username or Password");
+        return false;
+    }
+}
+
+window.onload = generateCaptcha;
+
+</script>
+
+</body>
+</html>
